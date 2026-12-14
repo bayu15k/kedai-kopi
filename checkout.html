@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Kedai Kopi</title>
+  <link rel="stylesheet" href="checkout.css">
+  <script src="checkout.js" defer></script>
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="back">← Kembali ke Menu</a>
+    <h2>🐱‍🐉 Kedai Kopi</h2>
+  </header>
+
+  <main class="container" id="checkoutPage">
+    <section class="checkout-card">
+      <h1>Checkout Pesanan</h1>
+      <p class="subtitle">Selesaikan pesanan kopi favoritmu.</p>
+
+      <form id="checkoutForm">
+        <div class="section">
+          <h3>Informasi Pelanggan</h3>
+          <label for="customerName">Nama pelanggan</label>
+          <input
+            type="text"
+            id="customerName"
+            placeholder="Masukkan nama kamu"
+            required
+          >
+        </div>
+
+        <div class="section">
+          <h3>Metode Pembayaran</h3>
+
+          <label class="payment-option">
+            <input type="radio" name="payment" value="Tunai" required>
+            <span>💵</span>
+            <div>
+              <strong>Bayar Tunai</strong>
+              <small>Bayar langsung di kasir</small>
+            </div>
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="payment" value="Transfer Bank">
+            <span>🏦</span>
+            <div>
+              <strong>Transfer Bank</strong>
+              <small>Pembayaran melalui transfer</small>
+            </div>
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="payment" value="QRIS / E-Wallet">
+            <span>📱</span>
+            <div>
+              <strong>QRIS / E-Wallet</strong>
+              <small>Pembayaran digital</small>
+            </div>
+          </label>
+        </div>
+
+        <div class="section">
+          <h3>Ringkasan Pesanan</h3>
+          <div id="orderItems"></div>
+
+          <div class="total">
+            <span>Total Pembayaran</span>
+            <strong id="orderTotal">Rp0</strong>
+          </div>
+        </div>
+
+        <button type="submit" class="pay-button">
+          Bayar Sekarang
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <main class="container success-page" id="successPage" hidden>
+    <section class="success-card">
+      <div class="success-icon">✓</div>
+      <h1>Pembayaran Berhasil!</h1>
+      <p>Terima kasih sudah memesan di Kedai Kopi.</p>
+
+      <div class="queue-box">
+        <small>NOMOR ANTRIAN KAMU</small>
+        <h2 id="queueNumber">A-001</h2>
+        <span>Menunggu diproses</span>
+      </div>
+
+      <p class="customer-info">
+        Nama: <strong id="successName"></strong>
+      </p>
+
+      <p class="customer-info">
+        Pembayaran: <strong id="successPayment"></strong>
+      </p>
+
+      <p class="success-note">
+        Silakan simpan nomor antrian dan tunggu pesananmu siap.
+      </p>
+
+      <a href="index.html" class="home-button">🏠 Kembali ke Beranda</a>
+    </section>
+  </main>
+
+</body>
+</html>

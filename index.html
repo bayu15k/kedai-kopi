@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kedai Kopi — Pesan Kopi Favoritmu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">🐱‍🐉</span><span>Kedai Kopi</span></div>
+    <nav class="nav"><a href="#">Beranda</a><a href="#menu">Menu Kopi</a><a href="#tentang">Tentang Kami</a></nav>
+    <button class="cart-button" id="openCart" aria-label="Buka keranjang">🛒 Keranjang <span class="cart-count" id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Freshly brewed, made for you</div>
+        <h1>Good Coffee,<br>Good Day.</h1>
+        <p>Temukan kopi favoritmu dan nikmati racikan pilihan yang siap menemani harimu.</p>
+        <button class="primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Pesan Sekarang ↗</button>
+      </div>
+      <img class="hero-art" src="images/hero-coffee.webp" alt="Kopi dingin" />
+    </section>
+
+    <section id="menu">
+      <div class="section-head">
+        <div><div class="eyebrow">Our menu</div><h2>Menu Favorit</h2><p class="sub">Pilih minuman yang paling kamu suka.</p></div>
+        <input class="search" id="search" type="search" placeholder="Cari menu kopi..." aria-label="Cari menu kopi">
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="Semua">Semua</button>
+        <button class="filter" data-category="Coffee">Coffee</button>
+        <button class="filter" data-category="Non Coffee">Non Coffee</button>
+        <button class="filter" data-category="Signature">Signature</button>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+  </main>
+
+  <footer id="tentang">Dibuat dengan ☕ · Kedai Kopi · Nikmati harimu.</footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-panel" id="cartPanel" aria-label="Keranjang belanja">
+    <div class="cart-head"><h2>Keranjang Kamu</h2><button class="close" id="closeCart" aria-label="Tutup">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total"><div class="total-line"><span>Total</span><span id="cartTotal">Rp0</span></div><button class="checkout" id="checkout">Lanjut Checkout</button></div>
+  </aside>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
